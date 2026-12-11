@@ -17,7 +17,8 @@ if server_port < 1 or server_port > 65535:
 
 # Step 1 and 2: default security context with the trusted root CAs already loaded
 # (checks the certificate and host name)
-context = ssl.create_default_context()
+context = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+context.load_default_certs()
 
 # Step 3: create a TCP socket and connect to the server
 try:
